@@ -10,7 +10,7 @@ A Spring Boot playground project for experimenting with backend libraries and in
 + [Spring Boot 4.x](https://spring.io/projects/spring-boot) (Web MVC, JPA, Validation, Actuator, Kafka)
 + [jOOQ](https://www.jooq.org/) + PostgreSQL
 + Flyway
-+ Redis / Redisson / ShedLock / PageHelper
++ Redis / Redisson / ShedLock
 + Kafka
 + Lombok, Guava, Gson, Hutool, Fastjson2, Failsafe, j2html, Fesod Sheet and more
 

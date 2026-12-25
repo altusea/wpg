@@ -47,7 +47,6 @@ dependencies {
 
     implementation(libs.shedlock.provider.redis.spring)
     implementation(libs.redisson.spring.boot.starter)
-    implementation(libs.pagehelper.spring.boot.starter)
 
     implementation(libs.guava)
     implementation(libs.gson)
