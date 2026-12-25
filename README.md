@@ -2,15 +2,42 @@
 
 > web playground
 
-used framework and library
+A Spring Boot playground project for experimenting with backend libraries and integrations.
 
-+ spring boot 3.x
-+ [jooq](https://www.jooq.org/)
-+ flyway
+## Tech stack
 
-## env setting
++ Java 27
++ [Spring Boot 4.x](https://spring.io/projects/spring-boot) (Web MVC, JPA, Validation, Actuator, Kafka)
++ [jOOQ](https://www.jooq.org/) + PostgreSQL
++ Flyway
++ Redis / Redisson / ShedLock / PageHelper
++ Kafka
++ Lombok, Guava, Gson, Hutool, Fastjson2, Failsafe, j2html, Fesod Sheet and more
 
-1. deploy PostgreSQL db with docker
+Dependency versions are managed in [`gradle/libs.versions.toml`](gradle/libs.versions.toml).
+
+## Project layout
+
+```
+src/main/java/com/example/wpg/
+├── codegen/       # jOOQ code generator
+├── common/        # shared infrastructure (e.g. structured logging)
+├── config/        # jOOQ / Redis configuration
+├── controller/    # REST controllers
+├── db/            # generated jOOQ classes
+├── model/         # domain models
+├── repo/          # repositories
+├── service/       # business services
+└── util/          # utilities (HTTP, Excel, Kafka, ...)
+src/main/resources/
+├── application.yml
+└── db/migration/  # Flyway migrations
+kafka/docker-compose.yml
+```
+
+## Environment setup
+
+1. Deploy PostgreSQL, Redis and ClickHouse with Docker
 
     ```shell
     docker pull postgres:17.5
@@ -24,11 +51,27 @@ used framework and library
 
     ```shell
     docker pull clickhouse/clickhouse-server
-    docker run -d -p 18123:8123 -p19000:9000 -e CLICKHOUSE_PASSWORD=changeme --name some-clickhouse-server --ulimit nofile=262144:262144 clickhouse/clickhouse-server
+    docker run -d -p 18123:8123 -p 19000:9000 -e CLICKHOUSE_PASSWORD=changeme --name some-clickhouse-server --ulimit nofile=262144:262144 clickhouse/clickhouse-server
     ```
 
-2. init data
+2. Optional: start Kafka
 
     ```shell
-    gradle flywayMigrate -i
+    docker compose -f kafka/docker-compose.yml up -d
     ```
+
+3. Initialize database schema
+
+    ```shell
+    ./gradlew flywayMigrate -i
+    ```
+
+## Build & run
+
+```shell
+./gradlew build
+./gradlew bootRun
+```
+
+The application starts on port `8080` by default. Database connection, Redis and Flyway settings live in
+[`src/main/resources/application.yml`](src/main/resources/application.yml) and `build.gradle.kts`.
